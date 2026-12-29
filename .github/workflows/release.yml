@@ -37,4 +37,9 @@ jobs:
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/Quadro-Browser-Setup.exe dist/latest.json --title "Quadro ${GITHUB_REF_NAME#v}" --notes-file dist/notes.md --latest
+        run: |
+          # Релиз мог быть уже создан на сайте вместе с тегом: тогда дополняем его.
+          t="$GITHUB_REF_NAME"
+          gh release view "$t" >/dev/null 2>&1 || gh release create "$t" --draft --title "Quadro ${t#v}" --notes-file dist/notes.md
+          gh release upload "$t" dist/Quadro-Browser-Setup.exe dist/latest.json --clobber
+          gh release edit "$t" --draft=false --latest --title "Quadro ${t#v}" --notes-file dist/notes.md
