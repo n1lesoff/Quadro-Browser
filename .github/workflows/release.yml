@@ -25,6 +25,12 @@ jobs:
           rustup default 1.97
       - run: cargo test --locked
       - run: cargo build --release --locked --target x86_64-pc-windows-gnu
+      - name: Программе хватает библиотек Windows
+        run: |
+          exe=target/x86_64-pc-windows-gnu/release/quadro.exe
+          x86_64-w64-mingw32-objdump -p "$exe" | sed -n 's/.*DLL Name: //p' | sort -fu | tee dlls.txt
+          ! grep -iE '^(libgcc|libstdc|libwinpthread|libssp)' dlls.txt
+          x86_64-w64-mingw32-objdump -p "$exe" | grep -m1 '^Subsystem'
       - name: Установщик
         run: |
           dll=$(find target/x86_64-pc-windows-gnu/release/build -path '*/x64/WebView2Loader.dll' | head -1)
