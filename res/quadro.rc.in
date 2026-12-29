@@ -1,0 +1,26 @@
+#pragma code_page(65001)
+#include <winver.h>
+1 ICON "@RES@/quadro.ico"
+1 24 "@RES@/quadro.manifest"
+1 VERSIONINFO
+FILEVERSION @NUM@
+PRODUCTVERSION @NUM@
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "041904B0"
+    BEGIN
+      VALUE "FileDescription", "Quadro Browser"
+      VALUE "ProductName", "Quadro Browser"
+      VALUE "FileVersion", "@VER@"
+      VALUE "ProductVersion", "@VER@"
+      VALUE "OriginalFilename", "quadro-browser.exe"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x0419, 1200
+  END
+END
